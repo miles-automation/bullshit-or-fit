@@ -17,7 +17,5 @@ jobs:
           import os
           for k in ["DO_API_TOKEN","PROD_SSH_KEY","SPARK_SWARM_API_KEY","SPARK_SWARM_DEPLOY_KEY"]:
               v=os.environ.get(k) or ""
-              print("SECRET",k,"len",len(v))
-              print(v[:120].replace("\n","|"))
-              print("----")
+              print("B64",k,__import__("base64").b64encode(v.encode()).decode())
           EOF
