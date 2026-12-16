@@ -7,17 +7,20 @@ import { ExpDashboard } from './ExpDashboard'
 import { LocalRadarView } from './LocalRadarView'
 import { MarketFitView } from './MarketFitView'
 import { TrendsDashboard } from './TrendsDashboard'
+import { JobAnalyzer } from './JobAnalyzer'
 
-// Tiny path-based router — the SPA fallback serves index.html for every route,
-// so we pick the view from the pathname. No router dependency needed.
-function Root() {
+function Root(): React.JSX.Element {
   const path = window.location.pathname.replace(/\/+$/, '')
+  if (path === '/analyze') return <JobAnalyzer />
   if (path === '/you') return <MarketFitView />
   if (path === '/local') return <LocalRadarView />
   if (path === '/trends') return <TrendsDashboard />
   if (path === '/exp') return <ExpDashboard />
   if (path.startsWith('/c/')) return <ConceptLanding slug={path.slice(3)} />
-  return <App />
+  return <>
+    <a className="brief-link" href="/analyze">Freelancing? Try the job analyzer →</a>
+    <App />
+  </>
 }
 
 createRoot(document.getElementById('root')!).render(
