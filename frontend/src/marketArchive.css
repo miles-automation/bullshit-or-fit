@@ -1,0 +1,77 @@
+body:has(.market-nav) { margin: 0; background: #f6f7f2 }
+.market, .market-nav { font: 16px/1.5 'Helvetica Neue', Arial, sans-serif; color: #18241f }
+.market *, .market-nav * { box-sizing: border-box }
+.market-nav {
+  display: flex;
+  justify-content: center;
+  background: #192b25;
+  gap: 28px;
+  padding: 0 10px;
+}
+.market-nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 12px 0 9px;
+  border-bottom: 3px solid transparent;
+}
+.market-nav a:hover, .market-nav a[aria-current] { color: #c6f665; border-color: currentColor }
+.market { max-width: 1088px; margin: 32px auto; padding: 0 24px }
+.market a { color: #523590; font-weight: 600 }
+.market>a { color: inherit; font-size: 22px; letter-spacing: -1px; text-decoration: none }
+.market h1 { margin: 36px 0 0; font-size: clamp(32px,4.5vw,54px); letter-spacing: -.045em; line-height: 1.1 }
+.market h2 { margin: 0 0 10px; font-size: 23px; letter-spacing: -.035em }
+.market h3 { font-size: 16px; margin: 24px 0 8px }
+.market p, .market footer { color: #505950; margin: 8px 0 18px }
+.market footer { text-align: center; font-size: 13px; margin-top: 26px }
+.market-stamp { font: 600 13px ui-monospace, monospace; margin: 20px 0 6px; color: #513991 }
+.market-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; align-items: start }
+.market section { border: 1px solid #dce0d9; border-radius: 20px; background: #fff; padding: 26px }
+.market strong { font-size: 36px; letter-spacing: -.04em }
+.market section p { font-size: 15px }
+.market label { font-size: 14px; font-weight: bold }
+.market input, .market select {
+  color: inherit;
+  width: 100%;
+  display: block;
+  font: 16px Arial, sans-serif;
+  border-radius: 8px;
+  padding: 12px;
+  background: #fafbf8;
+  border: 1px solid #b8beb5;
+  margin: 6px 0 22px;
+}
+.market-picks { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px }
+.market-picks button {
+  font: 600 14px/1.4 Arial, sans-serif;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #e0dcf3;
+  background: #f1efff;
+  color: #503d8e;
+  cursor: pointer;
+}
+.market-picks button:hover { border-color: currentColor }
+.market-picks button[aria-pressed=true] { background: #192b25; color: #c6f665 }
+.market-line, .market-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid #e8ebe5;
+  font-size: 15px;
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+}
+.market-bar svg { height: 16px; flex: 1; min-width: 0; fill: #7259c0 }
+.market-bar b { width: 54px; text-align: right }
+@media(max-width:720px) {
+  .market-grid { grid-template-columns: minmax(0,1fr) }
+  .market { padding: 0 14px; margin-top: 20px }
+  .market section { padding: 16px }
+  .market-nav { gap: 16px }
+  .market-nav a { font-size: 12px }
+  .market-picks button { font-size: 13px; padding: 6px 8px }
+  .market-bar, .market-line { font-size: 14px }
+}
